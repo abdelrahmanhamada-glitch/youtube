@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Backend API Type"
+            android:textStyle="bold" />
+
+        <RadioGroup
+            android:id="@+id/apiTypeGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/radioInvidious"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Invidious" />
+
+            <RadioButton
+                android:id="@+id/radioPiped"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="16dp"
+                android:text="Piped" />
+        </RadioGroup>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Server Base URL (no trailing slash)"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/apiUrlInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="https://inv.nadeko.net"
+            android:inputType="textUri"
+            android:singleLine="true" />
+
+        <CheckBox
+            android:id="@+id/chkInvidiousLocal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Proxy stream via Invidious (local=true)" />
+
+        <CheckBox
+            android:id="@+id/chkLocalRelay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Use built-in HTTP relay (fixes HTTPS VideoView errors on Android 4.2.2)" />
+
+        <CheckBox
+            android:id="@+id/chkLegacySsl"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Legacy SSL compatibility (skips cert check if Android 4.2.2 lacks modern root CAs)" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Security note: Leave Legacy SSL OFF unless HTTPS connections fail with SSLHandshakeException. Only use it for public video browsing, never for private logins."
+            android:textColor="@color/textSecondary"
+            android:textSize="12sp" />
+    </LinearLayout>
+</ScrollView>
